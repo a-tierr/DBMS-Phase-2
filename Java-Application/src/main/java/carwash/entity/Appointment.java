@@ -39,18 +39,14 @@ public class Appointment {
     @Column(name = "Car_ID", nullable = false)
     private int carId;
 
-    public int getCarId() { return carId; }
-    public void setCarId(int carId) { this.carId = carId; }
+
 
     @ManyToOne
     @JoinColumn(name = "Customer_ID", nullable = false)
     private Customer customer;
 
     @ManyToOne
-    @JoinColumns({
-            @JoinColumn(name = "Car_ID", referencedColumnName = "Car_ID", nullable = false),
-            @JoinColumn(name = "Customer_ID", referencedColumnName = "Customer_ID", insertable = false, updatable = false, nullable = false)
-    })
+    @JoinColumn(name = "Car_ID", insertable = false, updatable = false)
     private Car car;
 
     @ManyToOne
@@ -150,4 +146,7 @@ public class Appointment {
     public void setReviews(List<Review> reviews) {
         this.reviews = reviews;
     }
+
+    public int getCarId() { return carId; }
+    public void setCarId(int carId) { this.carId = carId; }
 }

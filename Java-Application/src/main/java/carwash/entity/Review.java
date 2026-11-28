@@ -26,20 +26,7 @@ public class Review {
     private LocalDate reviewDate;
 
     @ManyToOne
-    @JoinColumns({
-            @JoinColumn(
-                    name = "Appointment_ID",
-                    referencedColumnName = "Appointment_ID",
-                    insertable = false,
-                    updatable = false
-            ),
-            @JoinColumn(
-                    name = "Customer_ID",
-                    referencedColumnName = "Customer_ID",
-                    insertable = false,
-                    updatable = false
-            )
-    })
+    @JoinColumn(name = "Appointment_ID", insertable = false, updatable = false)
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Appointment appointment;
 
