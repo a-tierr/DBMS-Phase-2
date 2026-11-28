@@ -15,7 +15,7 @@ $$ LANGUAGE plpgsql;
 
 CREATE FUNCTION Get_Age(Birth_Date DATE)
 RETURNS INT
-AS$$
+AS $$
 
 DECLARE 
     Age INT;
