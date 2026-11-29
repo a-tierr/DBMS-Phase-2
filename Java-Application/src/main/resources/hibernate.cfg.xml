@@ -34,7 +34,17 @@
 
         <property name="hibernate.connection.pool_size">5</property>
 
-
+                <mapping class="carwash.entity.Manager"/>
+        <mapping class="carwash.entity.Customer"/>
+        <mapping class="carwash.entity.Service"/> 
+        <mapping class="carwash.entity.Employee"/>
+        <mapping class="carwash.entity.Car"/> 
+        <mapping class="carwash.entity.CustomerPhone"/> 
+        <mapping class="carwash.entity.EmployeePhone"/>
+        <mapping class="carwash.entity.Appointment"/>
+        <mapping class="carwash.entity.AppointmentService"/>
+        <mapping class="carwash.entity.Payment"/>
+        <mapping class="carwash.entity.Review"/>
 
 
     </session-factory>
