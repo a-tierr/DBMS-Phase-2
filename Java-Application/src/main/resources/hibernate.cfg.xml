@@ -34,6 +34,7 @@
           <mapping class="carwash.entity.AppointmentService"/>
           <mapping class="carwash.entity.Payment"/>
           <mapping class="carwash.entity.Review"/>
+         
 
 
      </session-factory>

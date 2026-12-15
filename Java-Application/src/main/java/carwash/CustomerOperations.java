@@ -6,7 +6,11 @@ import carwash.entity.Customer;
 
 public class CustomerOperations {
 
-    private EntityManagerFactory emf = HibernateUtil.getSessionFactory();
+   private final EntityManagerFactory emf;
+
+public CustomerOperations(EntityManagerFactory emf) {
+    this.emf = emf;
+}
 
     // UPDATE CUSTOMER
     public void updateCustomer(int id, int newPoints) {

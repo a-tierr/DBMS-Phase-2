@@ -1,238 +1,357 @@
 
 package carwash;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import carwash.entity.*;
 import java.time.LocalDate;
 import java.math.BigDecimal;
 import java.time.LocalTime;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
 
 public class Dataseeding {
-     public static void seed(SessionFactory sf) {
-        Session session = sf.openSession();
-        Transaction tx = null;
-        try {
-            tx = session.beginTransaction();
-            Customer c1=new Customer();
-            c1.setCustomerId(1);
-            c1.setFname("Ahmed");
-            c1.setLname("Ali");
-            c1.setVisitPoints(55);
-            session.persist(c1);
+    // " 1 -> 1 "
+    public static void insertcustomer(EntityManagerFactory emf, int customerId, String fname,String lname, int visitPoints){
+        EntityManager em =emf.createEntityManager();
+    try {
+        em.getTransaction().begin();
+            Customer c=new Customer();
+            c.setCustomerId(customerId);
+            c.setFname(fname);
+            c.setLname(lname);
+            c.setVisitPoints(visitPoints);
+            em.persist(c);
             
-           Customer c2=new Customer();
-            c2.setCustomerId(2);
-            c2.setFname("Hatem");
-            c2.setLname("Mohamed");
-            c2.setVisitPoints(70);
-            session.persist(c2);
-            
-            Manager m1=new Manager();
-            m1.setManagerId(1);
-            m1.setFname("Tamer");
-            m1.setLname("Ali");
-            m1.setSsn("10");
-            m1.setBirthDate(LocalDate.of(2001, 9, 26));
-            m1.setHireDate(LocalDate.of(2025, 10, 15));
-            session.persist(m1);
-            
-            Manager m2=new Manager();
-            m2.setManagerId(2);
-            m2.setFname("Mohsen");
-            m2.setLname("Mohamed");
-            m2.setSsn("20");
-            m2.setBirthDate(LocalDate.of(2002, 9, 20));
-            m2.setHireDate(LocalDate.of(2025, 5, 22));
-            session.persist(m2);
-            
-             Car car1=new Car();
-            car1.setCarId(1);
-            car1.setPlateNumber("3 3 3");
-            car1.setModel("sedan");
-            car1.setColor("red");
-            car1.setSize("Small");
-            car1.setCustomer(c1);
-            session.persist(car1);
-            
-            Car car2=new Car();
-            car2.setCarId(2);
-            car2.setPlateNumber("1 3 5");
-            car2.setModel("SUV");
-            car2.setColor("black");
-            car2.setSize("Large");
-            car2.setCustomer(c2);
-            session.persist(car2);
-            
-             Employee e1=new Employee();
-            e1.setEmployeeId(100);
-            e1.setFname("Shams");
-            e1.setLname("Hatem");
-            e1.setSalary(new BigDecimal("100000"));
-            e1.setBonus(new BigDecimal("80000"));
-            e1.setHireDate(LocalDate.of(2023, 9, 19));
-            e1.setBirthDate(LocalDate.of(2003, 9, 29));
-            e1. setStreet("nagib");
-            e1. setCity("nasr city");
-            e1.setGovernorate("cairo");
-            e1.setManager(m1);
-            session.persist(e1);
-            
-            Employee e2=new Employee();
-            e2.setEmployeeId(101);
-            e2.setFname("Samaa");
-            e2.setLname("Ahmed");
-            e2.setSalary(new BigDecimal("19000"));
-            e2.setBonus(new BigDecimal("7000"));
-            e2.setHireDate(LocalDate.of(2024, 9, 11));
-            e2.setBirthDate(LocalDate.of(2000, 1, 29));
-            e2. setStreet("eltawel");
-            e2. setCity("newcity");
-            e2.setGovernorate("giza");
-            e2.setManager(m2);
-            session.persist(e2);
-            
-            Appointment a1 = new Appointment();
-            a1.setAppointmentId(1);                         
-            a1.setCustomer(c1);                             
-            a1.setDate(LocalDate.of(2025, 12, 23));
-            a1.setCarId(car1.getCarId());
-            a1.setTime(LocalTime.of(10, 20)); 
-            a1.setStatus("Completed");  
-            a1.setCar(car1);
-            a1.setEmployee(e1);
-            session.persist(a1);
-
-           Appointment a2 = new Appointment();
-           a2.setAppointmentId(2);
-           a2.setCustomer(c2);
-           a2.setDate(LocalDate.of(2022, 3, 19));
-           a2.setCarId(car2.getCarId());
-           a2.setTime(LocalTime.of(10, 30)); 
-           a2.setStatus("Completed");
-           a2.setCar(car2);
-           a2.setEmployee(e2);
-           session.persist(a2);
-            
-            Payment pay1=new Payment();
-            pay1.setPaymentId(10);
-            pay1.setAmount(new BigDecimal("8000"));
-            pay1.setPaymentDate(LocalDate.of(2026, 10, 15));
-            pay1.setPaymentMethod("Cash");
-            pay1.setStatus("Paid");
-            pay1.setAppointment(a1);
-            session.persist(pay1);
-            
-            Payment pay2=new Payment();
-             pay2.setPaymentId(20);
-             pay2.setAmount(new BigDecimal("3900"));
-             pay2.setPaymentDate(LocalDate.of(2025, 1, 15));
-             pay2.setPaymentMethod("Card");
-             pay2.setStatus("Paid");
-             pay2.setAppointment(a2);
-             session.persist(pay2);
-             
-            Service s1=new Service();
-            s1.setServiceId(11);
-            s1.setServiceName("wash");
-            s1.setDescription("Exterior wash with foam");
-            s1.setPrice(new BigDecimal("3090"));
-            session.persist(s1);
-            
-            Service s2=new Service();
-            s2.setServiceId(22);
-            s2.setServiceName("repair");
-            s2.setDescription("Repairing and replacing damaged ");
-            s2.setPrice(new BigDecimal("7000"));
-            session.persist(s2);
-            
-            CustomerPhoneId id1 = new CustomerPhoneId();
-            id1.setPhone("010123458");        
-            CustomerPhone cp1 = new CustomerPhone();
-            cp1.setId(id1);
-            cp1.setCustomer(c1);                
-            session.persist(cp1);
-
-            CustomerPhoneId id2 = new CustomerPhoneId();
-            id2.setPhone("011987654");
-            CustomerPhone cp2 = new CustomerPhone();
-            cp2.setId(id2);
-            cp2.setCustomer(c2);
-            session.persist(cp2);
-            
-            AppointmentServiceId asId1 = new AppointmentServiceId();
-            asId1.setAppointmentId(a1.getAppointmentId());
-            asId1.setServiceId(s1.getServiceId());
-
-            AppointmentService as1 = new AppointmentService();
-            as1.setId(asId1);
-            as1.setAppointment(a1);
-            as1.setService(s1);
-            as1.setQuantity(2);
-            session.persist(as1);
-
-            AppointmentServiceId asId2 = new AppointmentServiceId();
-            asId2.setAppointmentId(a2.getAppointmentId());
-            asId2.setServiceId(s2.getServiceId());
-
-            AppointmentService as2 = new AppointmentService();
-            as2.setId(asId2);
-            as2.setAppointment(a2);
-            as2.setService(s2);
-            as2.setQuantity(1);
-            session.persist(as2);
-            
-            EmployeePhoneId emp_phone1=new EmployeePhoneId();
-            emp_phone1.setEmployeeId(e1.getEmployeeId());
-            emp_phone1.setPhone("01129115136");
-            
-            EmployeePhone ph1=new EmployeePhone();
-            ph1.setId(emp_phone1);
-            ph1.setEmployee(e1);
-            session.persist(ph1);
-            
-            EmployeePhoneId emp_phone2=new EmployeePhoneId();
-            emp_phone2.setEmployeeId(e2.getEmployeeId());
-            emp_phone2.setPhone("01155515136");
-            
-            EmployeePhone ph2=new EmployeePhone();
-            ph2.setId(emp_phone2);
-            ph2.setEmployee(e2);
-            session.persist(ph2);
-            
-            ReviewId  r1=new ReviewId();
-            r1.setAppointmentId(a1.getAppointmentId());
-            r1.setReviewId(11);
-            
-            Review R1=new Review();
-            R1.setId(r1);
-            R1.setRating(new BigDecimal("5"));
-            R1.setComment("Good");
-            R1.setReviewDate(LocalDate.of(2026, 10, 16));
-            R1.setAppointment(a1);
-            R1.setCustomer(c1);
-            
-            ReviewId  r2=new ReviewId();
-            r2.setAppointmentId(a2.getAppointmentId());
-            r2.setReviewId(12);
-            session.persist(R1);
-
-            Review R2=new Review();
-            R2.setId(r2);
-            R2.setRating(new BigDecimal("2"));
-            R2.setComment("Bad");
-            R2.setReviewDate(LocalDate.of(2026, 11, 11));
-            R2.setAppointment(a2);
-            R2.setCustomer(c2);
-            session.persist(R2);
-          
-            tx.commit();
-        } catch (Exception e) {
-            if (tx != null) tx.rollback();
-            e.printStackTrace();
-        } finally {
-            session.close();
+        em.getTransaction().commit();
+    } catch (Exception e) {
+       if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
         }
+        e.printStackTrace();
+    } finally { em.close();}
     }
     
+    public static void insertmanager(EntityManagerFactory emf, int managerId,String fname, String lname, String ssn,
+                                                                            LocalDate birthDate, LocalDate hireDate ){
+         EntityManager em =emf.createEntityManager();
+    try {
+       em.getTransaction().begin();
+           Manager m=new Manager();
+            m.setManagerId(managerId);
+            m.setFname(fname);
+            m.setLname(lname);
+            m.setSsn(ssn);
+            m.setBirthDate(birthDate);
+            m.setHireDate(hireDate);
+            em.persist(m);
+
+       em.getTransaction().commit();
+    } catch (Exception e) {
+         if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally { em.close();}
+    }
+    public static void insertService(EntityManagerFactory emf, int serviceId, String serviceName,
+                                                             String des, BigDecimal price) {
+    EntityManager em =emf.createEntityManager();
+    try {
+        em.getTransaction().begin();
+
+        Service s = new Service();
+        s.setServiceId(serviceId);
+        s.setServiceName(serviceName);
+        s.setDescription(des);
+        s.setPrice(price);
+        em.persist(s);
+
+       em.getTransaction().commit();
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    }  finally { em.close();}
 }
+    public static  void insertPayment(EntityManagerFactory emf, int paymentId, BigDecimal amount,
+                                 LocalDate paymentDate, String paymentMethod,
+                                 String status, int appId) {
+   EntityManager em =emf.createEntityManager();
+    
+    try {
+        em.getTransaction().begin();
+
+        Appointment appointment = em.find(Appointment.class, appId);
+        if (appointment == null) {
+            System.out.println("Appointment not found: " + appId);
+            em.getTransaction().rollback();
+            return;
+        }
+
+        Payment p = new Payment();
+        p.setPaymentId(paymentId);
+        p.setAmount(amount);
+        p.setPaymentDate(paymentDate);
+        p.setPaymentMethod(paymentMethod);
+        p.setStatus(status);
+        p.setAppointment(appointment);
+        em.persist(p);
+
+        em.getTransaction().commit();
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally { em.close();}
+}
+   
+    //---------------------------------------------------------------------------------------------------------------//
+    
+    //"1 -> M " DEPEND ON ELFO2
+    public static void insertCar(EntityManagerFactory emf, int carId, String plateNumber,
+                             String model, String color, String size,int customerId){
+        EntityManager em= emf.createEntityManager();
+    try {
+       em.getTransaction().begin();
+
+        Customer customer = em.find(Customer.class, customerId);
+        if (customer == null) {
+            System.out.println("Customer not found: " + customerId);
+            em.getTransaction().rollback();
+      
+            return;
+        }
+           Car car=new Car();
+            car.setCarId(carId);
+            car.setPlateNumber(plateNumber);
+            car.setModel(model);
+            car.setColor(color);
+            car.setSize(size);
+            car.setCustomer(customer);
+            em.persist(car);
+
+        em.getTransaction().commit();
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally { em.close();}
+    }
+    
+
+    public static void insertEmployee(EntityManagerFactory emf, int employeeId, String fname,String lname, BigDecimal salary,BigDecimal bonus,
+             LocalDate hireDate, LocalDate birthDate,String street, String city, String gov, int managerId) {
+        EntityManager em =emf.createEntityManager();
+    try {
+        em.getTransaction().begin();
+        Manager manager = em.find(Manager.class, managerId);
+        if (manager == null) {
+            System.out.println("Manager does not exist : " + managerId);
+            em.getTransaction().rollback();
+            return;
+        }
+        Employee e = new Employee();
+        e.setEmployeeId(employeeId);
+        e.setFname(fname);
+        e.setLname(lname);
+        e.setSalary(salary);
+        e.setBonus(bonus);
+        e.setHireDate(hireDate);
+        e.setBirthDate(birthDate);
+        e.setStreet(street);
+        e.setCity(city);
+        e.setGovernorate(gov);
+        e.setManager(manager);
+        em.persist(e);
+
+        em.getTransaction().commit();
+    } catch (Exception ex) {
+         if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        ex.printStackTrace();
+    } finally {em.close();}
+}
+    
+   public static void insertAppointment(EntityManagerFactory emf, int appoId, LocalDate date, LocalTime time,
+                                           String status, int customerId, int carId, int employeeId) {
+    EntityManager em =emf.createEntityManager();
+   
+    try {
+       em.getTransaction().begin();
+        Customer customer = em.find(Customer.class, customerId);
+        Car car =em.find(Car.class, carId);
+        Employee employee = em.find(Employee.class, employeeId);
+        if (customer == null || car == null || employee == null) {
+            System.out.println("Customer OR Car OR Employee not found");
+            em.getTransaction().rollback();
+            return;
+        }
+        Appointment a = new Appointment();
+        a.setAppointmentId(appoId);
+        a.setDate(date);
+        a.setTime(time);
+        a.setStatus(status);
+        a.setCustomer(customer);
+        a.setCarId(car.getCarId());
+        a.setCar(car);
+        a.setEmployee(employee);
+        em.persist(a);
+
+       em.getTransaction().commit();
+        System.out.println("Appointment inserted successfully: " + appoId);
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {em.close(); }
+}
+ //----------------------------------------------------------------------------------------------------------------
+   
+   //EMBEDDED KEYS "GROUP 3"
+   public static void insertCustomerPhone(EntityManagerFactory emf, int customerId, String phone) {
+    EntityManager em =emf.createEntityManager();
+  
+    try {
+        em.getTransaction().begin();
+        Customer customer = em.find(Customer.class, customerId);
+        if (customer == null) {
+            System.out.println("Customer not found: " + customerId);
+            em.getTransaction().rollback();
+            return;
+        }
+        CustomerPhoneId id = new CustomerPhoneId();
+        id.setPhone(phone);
+
+        CustomerPhone cph = new CustomerPhone();
+        cph.setId(id);
+        cph.setCustomer(customer);
+        em.persist(cph);
+
+        em.getTransaction().commit();
+        System.out.println("Customer phone inserted successfully: " + phone);
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {
+        em.close();
+    }
+   }
+    //-------------------------
+    public static void insertAppointmentService(EntityManagerFactory emf, int appointmentId,int serviceId, int quantity) {
+   EntityManager em =emf.createEntityManager();
+   
+    try {
+       em.getTransaction().begin();
+
+        Appointment appointment = em.find(Appointment.class, appointmentId);
+        Service service = em.find(Service.class, serviceId);
+        if (appointment == null || service == null) {
+            System.out.println("Appointment or Service not found");
+            em.getTransaction().rollback();
+            return;
+        }
+
+        AppointmentServiceId id = new AppointmentServiceId();
+        id.setAppointmentId(appointmentId);
+        id.setServiceId(serviceId);
+
+      
+        AppointmentService as = new AppointmentService();
+        as.setId(id);
+        as.setAppointment(appointment);
+        as.setService(service);
+        as.setQuantity(quantity);
+        em.persist(as);
+
+        em.getTransaction().commit();
+        System.out.println("AppointmentService done : "
+                + appointmentId + "   " + serviceId);
+    } catch (Exception e) {
+        if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {
+        em.close();
+    }
+}
+    public static  void insertEmployeePhone(EntityManagerFactory emf, int employeeId, String phone) {
+    EntityManager em =emf.createEntityManager();
+    
+    try {
+        em.getTransaction().begin();
+
+        Employee employee = em.find(Employee.class, employeeId);
+        if (employee == null) {
+            System.out.println("Employee not found: " + employeeId);
+            em.getTransaction().rollback();
+            return;
+        }
+        EmployeePhoneId id = new EmployeePhoneId();
+        id.setEmployeeId(employeeId);
+        id.setPhone(phone);
+
+        EmployeePhone ep = new EmployeePhone();
+        ep.setId(id);
+        ep.setEmployee(employee);
+        em.persist(ep);
+
+        em.getTransaction().commit();
+    } catch (Exception e) {
+       if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {
+       em.close();
+    }
+    }
+    public static void insertReview(EntityManagerFactory emf, int reviewId, int appoId,
+                                int customerId, BigDecimal rating, String comment,
+                                LocalDate reviewDate) {
+    EntityManager em =emf.createEntityManager();
+     
+     try {
+       em.getTransaction().begin();
+
+        Appointment app = em.find(Appointment.class, appoId);
+        Customer customer = em.find(Customer.class, customerId);
+        if (app == null || customer == null) {
+            System.out.println("Appointment or Customer not found :( ");
+            em.getTransaction().rollback();
+            return;
+        }
+
+        ReviewId id = new ReviewId();
+        id.setAppointmentId(appoId);
+        id.setReviewId(reviewId);
+
+        Review r = new Review();
+        r.setId(id);
+        r.setRating(rating);
+        r.setComment(comment);
+        r.setReviewDate(reviewDate);
+        r.setAppointment(app);
+        r.setCustomer(customer);
+        em.persist(r);
+
+       em.getTransaction().commit();
+        System.out.println("Review inserted : " + reviewId);
+    } catch (Exception e) {
+         if (em.getTransaction().isActive()) {
+            em.getTransaction().rollback();
+        }
+        e.printStackTrace();
+    } finally {
+        em.close();
+    }
+    }
+}
+
+
+ 
